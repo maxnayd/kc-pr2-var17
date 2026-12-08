@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="406" font-family="sans-serif" font-size="13">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<path d="M340,64 C340,99 522,99 522,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M340,64 C340,99 352,99 352,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M340,64 C340,99 170,99 170,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M352,168 C352,203 249,203 249,238" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M352,168 C352,151 170,151 170,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M249,272 C249,307 102,307 102,342" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M170,168 C170,203 435,203 435,238" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M435,272 C435,307 590,307 590,342" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M435,272 C435,203 522,203 522,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M435,272 C435,307 352,307 352,342" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<rect x="288" y="30" width="104" height="34" rx="6" fill="#ffe9a8" stroke="#335"/><text x="340" y="51" text-anchor="middle">rand 0.8.5</text>
+<rect x="98" y="134" width="144" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="170" y="155" text-anchor="middle">rand_core 0.6.4</text>
+<rect x="272" y="134" width="160" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="352" y="155" text-anchor="middle">rand_chacha 0.3.1</text>
+<rect x="462" y="134" width="120" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="522" y="155" text-anchor="middle">libc 0.2.191</text>
+<rect x="169" y="238" width="160" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="249" y="259" text-anchor="middle">ppv-lite86 0.2.21</text>
+<rect x="359" y="238" width="152" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="435" y="259" text-anchor="middle">getrandom 0.2.17</text>
+<rect x="30" y="342" width="144" height="34" rx="6" fill="#e8f0fe" stroke="#335" stroke-dasharray="4 3"/><text x="102" y="363" text-anchor="middle">zerocopy 0.8.66</text>
+<rect x="204" y="342" width="296" height="34" rx="6" fill="#e8f0fe" stroke="#335" stroke-dasharray="4 3"/><text x="352" y="363" text-anchor="middle">wasi 0.11.1+wasi-snapshot-preview1</text>
+<rect x="530" y="342" width="120" height="34" rx="6" fill="#e8f0fe" stroke="#335" stroke-dasharray="4 3"/><text x="590" y="363" text-anchor="middle">cfg-if 1.0.5</text>
+</svg>

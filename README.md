@@ -65,10 +65,10 @@ python3 src/depgraph.py examples/serde_json.yaml
 (пакеты — заглавные латинские буквы). Примеры в `examples/`:
 
 ```
-python3 src/depgraph.py examples/test_basic.yaml
-python3 src/depgraph.py examples/test_cycle.yaml   # цикл D -> A
-python3 src/depgraph.py examples/test_depth2.yaml  # max_depth: 2
-python3 src/depgraph.py examples/test_filter.yaml  # filter: D
+python3 src/depgraph.py examples/test_basic.yaml --list
+python3 src/depgraph.py examples/test_cycle.yaml --list   # цикл D -> A
+python3 src/depgraph.py examples/test_depth2.yaml --list  # max_depth: 2
+python3 src/depgraph.py examples/test_filter.yaml --list  # filter: D
 ```
 
 ## Порядок загрузки (этап 4)
@@ -104,6 +104,64 @@ python3 src/depgraph.py examples/serde_json.yaml --load-order
    `target` проверяем только на `cfg(any())`.
 5. Циклов в реальных графах cargo нет (кроме dev-зависимостей, которые мы
    не учитываем); в тестовом режиме цикл допускается и разрывается.
+
+## Визуализация (этап 5)
+
+```
+python3 src/depgraph.py examples/rand.yaml
+```
+
+Без флагов программа строит граф, сохраняет **D2-текст**
+(`examples/rand.d2`) и **SVG** (`examples/rand.svg`), а при
+`ascii_tree: true` печатает ASCII-дерево. Флаги: `--list` — список
+смежности, `--load-order` — порядок загрузки.
+
+SVG делается так: если в системе есть CLI `d2` (https://d2lang.com),
+вызывается `d2 файл.d2 файл.svg`; иначе используется встроенный
+отрисовщик `src/svg.py` (слои по глубине, красные рёбра — циклы,
+пунктир — вершины, не раскрытые из-за `max_depth`). В ASCII-дереве `(*)`
+значит «поддерево уже показано выше», `(цикл)` — вершина является
+собственным предком (как `(*)` в `cargo tree`).
+
+Примеры (папка `examples/`): `serde_json.yaml`, `regex.yaml`, `rand.yaml` —
+реальные пакеты; `test_*.yaml` — тестовый репозиторий.
+
+Вывод для `rand 0.8.5` (`max_depth: 3`):
+
+```
+rand 0.8.5
+├── libc 0.2.191
+├── rand_chacha 0.3.1
+│   ├── ppv-lite86 0.2.21
+│   │   └── zerocopy 0.8.66
+│   └── rand_core 0.6.4
+│       └── getrandom 0.2.17
+│           ├── cfg-if 1.0.5
+│           ├── libc 0.2.191
+│           └── wasi 0.11.1+wasi-snapshot-preview1
+└── rand_core 0.6.4 (*)
+```
+
+### Сравнение с `cargo tree`
+
+Сам `cargo` на машине автора не установлен; сравнение — по документации и
+структуре вывода. Для проверки: `cargo tree -p rand@0.8.5` в проекте с
+такой зависимостью. Расхождения:
+
+1. **Платформы.** `cargo tree` показывает только зависимости текущей
+   платформы (на Linux/macOS не будет `wasi`, `windows-sys`); мы
+   показываем все платформенные зависимости, кроме `cfg(any())`.
+2. **Версии.** Cargo берёт версии из `Cargo.lock`, мы — самые новые
+   подходящие (могут быть новее).
+3. **Features.** Мы учитываем `default`, `dep:`, `x/feat`, `x?/feat`, но
+   features берутся из первого ребра, которым найден пакет, тогда как
+   cargo объединяет features со всех зависящих пакетов (feature unification).
+   Поэтому в редких случаях у нас может не хватать зависимостей.
+4. **dev-зависимости** корня `cargo tree` не показывает по умолчанию — мы тоже.
+5. **Дубликаты.** Cargo помечает повтор `(*)` для любого пакета с
+   поддеревом; у листьев метки нет — мы делаем так же.
+6. **Отрисовка.** Cargo не умеет рисовать SVG; у нас D2/SVG и встроенный
+   отрисовщик отличается по внешнему виду от `d2`.
 
 ## Тесты и стиль
 

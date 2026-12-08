@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="614" height="302" font-family="sans-serif" font-size="13">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<path d="M307,64 C307,99 528,99 528,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M307,64 C307,99 382,99 382,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M307,64 C307,99 240,99 240,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M307,64 C307,99 94,99 94,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M94,168 C94,203 307,203 307,238" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<rect x="223" y="30" width="168" height="34" rx="6" fill="#ffe9a8" stroke="#335"/><text x="307" y="51" text-anchor="middle">serde_json 1.0.140</text>
+<rect x="30" y="134" width="128" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="94" y="155" text-anchor="middle">serde 1.0.229</text>
+<rect x="188" y="134" width="104" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="240" y="155" text-anchor="middle">ryu 1.0.23</text>
+<rect x="322" y="134" width="120" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="382" y="155" text-anchor="middle">memchr 2.8.4</text>
+<rect x="472" y="134" width="112" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="528" y="155" text-anchor="middle">itoa 1.0.19</text>
+<rect x="223" y="238" width="168" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="307" y="259" text-anchor="middle">serde_core 1.0.229</text>
+</svg>

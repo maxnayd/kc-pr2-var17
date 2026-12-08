@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="806" height="198" font-family="sans-serif" font-size="13">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<path d="M403,64 C403,99 692,99 692,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M403,64 C403,99 518,99 518,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M403,64 C403,99 332,99 332,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M403,64 C403,99 118,99 118,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M332,168 C332,151 692,151 692,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M332,168 C332,151 518,151 518,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M332,168 C332,151 118,151 118,134" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<rect x="343" y="30" width="120" height="34" rx="6" fill="#ffe9a8" stroke="#335"/><text x="403" y="51" text-anchor="middle">regex 1.11.1</text>
+<rect x="30" y="134" width="176" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="118" y="155" text-anchor="middle">regex-syntax 0.8.12</text>
+<rect x="236" y="134" width="192" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="332" y="155" text-anchor="middle">regex-automata 0.4.19</text>
+<rect x="458" y="134" width="120" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="518" y="155" text-anchor="middle">memchr 2.8.4</text>
+<rect x="608" y="134" width="168" height="34" rx="6" fill="#e8f0fe" stroke="#335"/><text x="692" y="155" text-anchor="middle">aho-corasick 1.1.5</text>
+</svg>

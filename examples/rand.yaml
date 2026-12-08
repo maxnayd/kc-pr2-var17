@@ -1,0 +1,8 @@
+package: rand
+repo: https://index.crates.io
+repo_mode: remote
+version: 0.8.5
+output: examples/rand.svg
+ascii_tree: true
+max_depth: 3
+filter: ""

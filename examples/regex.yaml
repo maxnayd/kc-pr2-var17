@@ -1,0 +1,8 @@
+package: regex
+repo: https://index.crates.io
+repo_mode: remote
+version: 1.11.1
+output: examples/regex.svg
+ascii_tree: true
+max_depth: 3
+filter: ""

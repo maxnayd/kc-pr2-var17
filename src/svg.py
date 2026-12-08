@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from xml.sax.saxutils import escape
 
-from graph import label
+from graph import find_cycles, label
 
 CHAR_WIDTH = 8
 BOX_PAD = 24
@@ -77,10 +77,10 @@ def to_svg(graph):
         'refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" '
         'fill="#555"/></marker></defs>',
     ]
+    cycles = set(find_cycles(graph))
     for node, kids in graph.edges.items():
         for kid in kids:
-            back = graph.depth[kid] <= graph.depth[node]
-            color = "#c33" if back else "#555"
+            color = "#c33" if (node, kid) in cycles else "#555"
             parts.append(
                 f'<path d="{edge_path(boxes[node], boxes[kid])}" fill="none" '
                 f'stroke="{color}" marker-end="url(#{ARROW_ID})"/>'
