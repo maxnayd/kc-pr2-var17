@@ -18,6 +18,7 @@ SHORT_PATHS = {1: "1/{name}", 2: "2/{name}", 3: "3/{first}/{name}"}
 USED_KINDS = ("normal", "build")
 ANY_VERSION = "*"
 HTTP_NOT_FOUND = 404
+NEVER_ACTIVE_TARGET = "cfg(any())"
 
 
 class SourceError(Exception):
@@ -57,10 +58,12 @@ def parse_index(text):
 
 
 def entry_deps(entry):
-    """Прямые зависимости версии: без dev и необязательных."""
+    """Прямые зависимости версии: без dev, optional и cfg(any())."""
     result = []
     for dep in entry.get("deps", []):
         if dep.get("kind") not in USED_KINDS or dep.get("optional"):
+            continue
+        if dep.get("target") == NEVER_ACTIVE_TARGET:
             continue
         item = Dependency(dep.get("package") or dep["name"], dep["req"])
         if item not in result:

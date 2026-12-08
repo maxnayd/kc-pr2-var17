@@ -1,0 +1,7 @@
+package: A
+repo: examples/repo_basic.txt
+repo_mode: test
+output: examples/test_depth2.svg
+ascii_tree: true
+max_depth: 2
+filter: ""
