@@ -1,0 +1,9 @@
+# Реальный индекс crates.io (sparse-протокол)
+package: serde_json
+repo: https://index.crates.io
+repo_mode: remote
+version: 1.0.140
+output: examples/serde_json.svg
+ascii_tree: true
+max_depth: 3
+filter: ""
