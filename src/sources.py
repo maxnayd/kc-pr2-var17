@@ -10,7 +10,10 @@ import urllib.error
 import urllib.request
 from collections import namedtuple
 
-Dependency = namedtuple("Dependency", "name req")
+Dependency = namedtuple(
+    "Dependency", "name req features default_features",
+    defaults=((), True),
+)
 
 TIMEOUT_SECONDS = 20
 USER_AGENT = "kc-depgraph-student/1.0"
@@ -57,15 +60,55 @@ def parse_index(text):
     return entries
 
 
-def entry_deps(entry):
-    """Прямые зависимости версии: без dev, optional и cfg(any())."""
+def active_optional(entry, features, use_default):
+    """Вернуть (включённые optional-зависимости, проброшенные features).
+
+    Запись 'x/feat' включает зависимость x и передаёт ей feature feat.
+    """
+    table = dict(entry.get("features2") or {})
+    table.update(entry.get("features") or {})
+    pending = list(features) + (["default"] if use_default else [])
+    seen, active, forwarded = set(), set(), {}
+    while pending:
+        item = pending.pop()
+        if item in seen:
+            continue
+        seen.add(item)
+        head = item.split("/")[0]
+        if item.startswith("dep:"):
+            active.add(item[len("dep:"):])
+        elif "/" in item:
+            target = head.rstrip("?")
+            forwarded.setdefault(target, []).append(item.split("/")[1])
+            if target == head:
+                active.add(head)
+        elif item in table:
+            pending.extend(table[item])
+        else:
+            active.add(item)
+    return active, forwarded
+
+
+def entry_deps(entry, features=(), use_default=True):
+    """Прямые зависимости версии с учётом features.
+
+    Пропускаются dev, cfg(any()) и optional, не включённые features.
+    """
+    active, forwarded = active_optional(entry, features, use_default)
     result = []
     for dep in entry.get("deps", []):
-        if dep.get("kind") not in USED_KINDS or dep.get("optional"):
+        if dep.get("kind") not in USED_KINDS:
             continue
         if dep.get("target") == NEVER_ACTIVE_TARGET:
             continue
-        item = Dependency(dep.get("package") or dep["name"], dep["req"])
+        if dep.get("optional") and dep["name"] not in active:
+            continue
+        item = Dependency(
+            dep.get("package") or dep["name"], dep["req"],
+            tuple(dep.get("features") or ())
+            + tuple(forwarded.get(dep["name"], ())),
+            dep.get("default_features", True),
+        )
         if item not in result:
             result.append(item)
     return result
@@ -87,11 +130,11 @@ class RemoteSource:
             self.cache[name] = parse_index(text)
         return self.cache[name]
 
-    def direct_deps(self, name, version):
+    def direct_deps(self, name, version, features=(), use_default=True):
         """Прямые зависимости пакета заданной версии."""
         for entry in self.entries(name):
             if entry["vers"] == version:
-                return entry_deps(entry)
+                return entry_deps(entry, features, use_default)
         raise SourceError(f"версия {version} пакета {name} не найдена")
 
 
@@ -126,7 +169,7 @@ class TestSource:
                 graph.setdefault(dep, [])
         return graph
 
-    def direct_deps(self, name, version=""):
+    def direct_deps(self, name, version="", features=(), use_default=True):
         """Прямые зависимости пакета (упомянутые, но не описанные — листы)."""
         if name not in self.graph:
             raise SourceError(f"пакет {name} не найден в тестовом файле")

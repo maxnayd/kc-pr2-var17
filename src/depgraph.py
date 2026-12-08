@@ -1,11 +1,14 @@
 """Инструмент визуализации графа зависимостей (формат пакетов Cargo)."""
 
 import argparse
+import os
 import sys
 
 import config as cfg
 import graph as gr
+import render
 import sources
+import svg
 
 
 def build_parser():
@@ -17,6 +20,10 @@ def build_parser():
     parser.add_argument(
         "--load-order", action="store_true",
         help="вывести порядок загрузки зависимостей",
+    )
+    parser.add_argument(
+        "--list", action="store_true",
+        help="вывести граф списком смежности",
     )
     return parser
 
@@ -58,6 +65,19 @@ def print_load_order(graph):
         print(f"{number}. {gr.label(node)}")
 
 
+def save_outputs(config, graph):
+    """Сохранить D2-текст и SVG рядом, вернуть пути и отрисовщик."""
+    base = os.path.splitext(config.output)[0]
+    d2_path = base + ".d2"
+    folder = os.path.dirname(config.output)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(d2_path, "w", encoding="utf-8") as handle:
+        handle.write(render.to_d2(graph))
+    engine = svg.save_svg(graph, d2_path, config.output)
+    return d2_path, engine
+
+
 def main(argv=None):
     """Точка входа."""
     args = build_parser().parse_args(argv)
@@ -73,8 +93,13 @@ def main(argv=None):
         return 1
     if args.load_order:
         print_load_order(graph)
-    else:
+    elif args.list:
         print_graph(graph)
+    else:
+        d2_path, engine = save_outputs(config, graph)
+        print(f"D2: {d2_path}\nSVG: {config.output} (отрисовка: {engine})")
+        if config.ascii_tree:
+            print(render.ascii_tree(graph))
     return 0
 
 
