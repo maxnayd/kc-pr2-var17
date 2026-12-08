@@ -14,6 +14,10 @@ def build_parser():
         description="Граф зависимостей пакетов Cargo (вар. 17)"
     )
     parser.add_argument("config", help="путь к YAML-конфигурации")
+    parser.add_argument(
+        "--load-order", action="store_true",
+        help="вывести порядок загрузки зависимостей",
+    )
     return parser
 
 
@@ -47,6 +51,13 @@ def print_graph(graph):
         print(f"Цикл: {gr.label(src)} -> {gr.label(dst)}")
 
 
+def print_load_order(graph):
+    """Вывести порядок загрузки: сначала зависимости, в конце пакет."""
+    print("Порядок загрузки:")
+    for number, node in enumerate(gr.load_order(graph), start=1):
+        print(f"{number}. {gr.label(node)}")
+
+
 def main(argv=None):
     """Точка входа."""
     args = build_parser().parse_args(argv)
@@ -60,7 +71,10 @@ def main(argv=None):
     except sources.SourceError as err:
         print(f"Ошибка данных: {err}", file=sys.stderr)
         return 1
-    print_graph(graph)
+    if args.load_order:
+        print_load_order(graph)
+    else:
+        print_graph(graph)
     return 0
 
 
